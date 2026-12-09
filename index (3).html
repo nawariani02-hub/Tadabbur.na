@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -105,8 +106,8 @@ footer{max-width:980px;margin:30px auto;padding:0 16px 30px;color:var(--muted);f
 
 <script>
 /* ================== KONFIGURASI ================== */
-const KEMENAG_FILE = "data/kemenag/quran.json";   // dibuat oleh ambil_kemenag.py
-const ALQ = "https://api.alquran.cloud/v1";       // hanya untuk terjemah Inggris (opsional)
+const KEMENAG_FILE = "data/kemenag/quran.json";   // opsional: dipakai bila ada
+const ALQ = "https://api.alquran.cloud/v1";
 const HADITH_CDN = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions";
 const TAFSIR_BASE = "https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@v1.2.3/tafsir";
 const JAWA_URL = "data/jawa.json";   // opsional: {"1:1":"teks", ...}
@@ -199,7 +200,7 @@ applyTheme();
 document.documentElement.style.setProperty("--arab", prefs.arab+"px");
 const curTafsir = () => TAFSIR.find(t=>t.slug===prefs.tf) || TAFSIR[0];
 
-/* ================== DATA KEMENAG ================== */
+/* ================== DATA AL-QUR'AN ================== */
 let QURAN;
 function loadQuran(){
   // 1) pakai data lokal Kemenag jika ada; 2) jika tidak, ambil langsung dari AlQuran Cloud
@@ -407,6 +408,7 @@ async function pageHome(){
 
 async function pageMushaf(){
   setNav("surah");
+  app.innerHTML = "Memuat daftar surah…";
   const list = await listSurah();
   app.innerHTML = `
     <h1>Mushaf</h1>
@@ -541,11 +543,7 @@ async function route(){
     else await pageHome();
     if(!(p[0]==="surah"&&p[2])) window.scrollTo(0,0);
   }catch(e){
-    if(String(e.message).includes("data/kemenag")){
-      app.innerHTML = `<div class="info"><b>Data Kemenag belum dipasang.</b><p>Jalankan <code>python ambil_kemenag.py</code> di komputermu, lalu upload folder <code>data</code> (berisi <code>kemenag/quran.json</code>) ke repository bersama <code>index.html</code>.</p></div>`;
-    } else {
-      app.innerHTML = `<div class="err">Terjadi kesalahan: ${esc(e.message)}<br>Periksa koneksi internet lalu muat ulang.</div>`;
-    }
+    app.innerHTML = `<div class="err">Terjadi kesalahan: ${esc(e.message)}<br>Periksa koneksi internet lalu muat ulang.</div>`;
   }
 }
 addEventListener("hashchange", route);
@@ -553,3 +551,4 @@ route();
 </script>
 </body>
 </html>
+```
